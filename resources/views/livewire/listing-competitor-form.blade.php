@@ -97,7 +97,7 @@
                 <span>Search</span>
             </button>
 
-            @unless(auth()->user()?->hasRole('Agent'))
+            @if( auth()->user()?->hasAnyRole(['Super Admin', 'Data Entry', 'Data Entry Reviewer']) )
                 <button type="button"
                         wire:click="downloadExcel"
                         wire:loading.attr="disabled"
@@ -107,7 +107,7 @@
                     <x-heroicon-o-arrow-down-tray class="w-4 h-4"/>
                     <span>Export to Excel</span>
                 </button>
-            @endunless
+            @endif
 
             <button type="button"
                     onclick="resetFilters()"
